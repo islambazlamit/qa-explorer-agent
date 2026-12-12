@@ -1,0 +1,28 @@
+# Pushing a version tag (v1.2.3) publishes a ready to install zip on the Releases page.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package
+        run: |
+          NAME="qa-explorer-agent-${GITHUB_REF_NAME#v}"
+          mkdir "$NAME"
+          cp -R agents skills install.sh README.md LICENSE DISCLAIMER.md CHANGELOG.md "$NAME/"
+          zip -q -r "$NAME.zip" "$NAME"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "qa-explorer-agent-${GITHUB_REF_NAME#v}.zip" \
+            --title "QA Explorer $GITHUB_REF_NAME" \
+            --notes-file .github/release-notes.md

@@ -2,9 +2,9 @@
 
 **An AI tester that explores your website or app like a real user, and tells you exactly what it covered and what it did not.**
 
+[![Latest release](https://img.shields.io/github/v/release/islambazlamit/qa-explorer-agent?label=download)](https://github.com/islambazlamit/qa-explorer-agent/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-6b4fbb)
-![Version](https://img.shields.io/badge/agent-v2.0.0-blue)
 
 QA Explorer is an agent for Claude Code (and any tool that can load a markdown agent file). Give it a URL or an iOS simulator app, and it will click, type, create, edit, delete, go back and refresh the way real users do. It keeps an auditable ledger of the scope it discovered and agreed on, verifies each bug, and reports coverage gaps openly. You get a report with bugs, evidence and numbers you can check.
 
@@ -56,7 +56,12 @@ If no tool can click and type, it says so and gives you a test plan instead.
 
 > Keep the warning above in mind. Start on a local or staging copy.
 
-### Claude Code
+### Claude Code, from a release (easiest)
+
+1. Download `qa-explorer-agent-*.zip` from the [Releases page](https://github.com/islambazlamit/qa-explorer-agent/releases/latest) and unzip it.
+2. In a terminal, inside the unzipped folder, run `./install.sh`. To install for one project only, run `./install.sh /path/to/project`.
+
+### Claude Code, from source
 
 ```bash
 git clone https://github.com/islambazlamit/qa-explorer-agent.git
@@ -170,7 +175,7 @@ No benchmark results are published yet, and I will not claim any until they have
 
 ## Changes
 
-See the [CHANGELOG](CHANGELOG.md). Every change that affects behavior should come with a regression scenario.
+See the [CHANGELOG](CHANGELOG.md) and the [Releases page](https://github.com/islambazlamit/qa-explorer-agent/releases). Pushing a tag such as `v2.1.0` publishes a new zip there automatically. Every change that affects behavior should come with a regression scenario.
 
 ## Contributing
 
